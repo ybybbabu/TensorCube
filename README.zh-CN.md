@@ -18,6 +18,12 @@ Tensor Cube 是一个开源、跨平台的 Agent 工作台，目标是让对话�
 - **Web 与桌面客户端。** 可在浏览器中使用，也可运行于 Windows、macOS 和 Linux。Electron 桌面端提供本地 API 进程、原生终端、内置浏览器和文件目录选择。
 - **团队管理与诊断。** 支持管理团队和对话成员，可通过 OpenTelemetry 和 Trace ID 追踪服务端请求及事件。
 
+## 截图
+<img width="5078" height="2482" alt="cap2-interface" src="https://github.com/user-attachments/assets/df5b864e-88ab-4227-bbc7-c023cd6cd9f3" />
+
+<img width="5120" height="2486" alt="cap1-main" src="https://github.com/user-attachments/assets/7da4b5e7-e66d-4719-bbd4-10fd8085fc3d" />
+
+
 ## 架构概览
 
 ~~~text
