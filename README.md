@@ -20,6 +20,12 @@ Tensor Cube is an open-source, cross-platform agent workbench for people who wan
 - **Web and desktop clients.** Use the workbench in a browser or on Windows, macOS, and Linux. The Electron client adds a local API process, a native terminal, an embedded browser, and file and folder pickers.
 - **Teams and diagnostics.** Manage teams and chat members. Use OpenTelemetry traces and trace IDs to correlate server-side requests and events.
 
+## Screenshot
+<img width="5078" height="2482" alt="cap2-interface" src="https://github.com/user-attachments/assets/df5b864e-88ab-4227-bbc7-c023cd6cd9f3" />
+
+<img width="5120" height="2486" alt="cap1-main" src="https://github.com/user-attachments/assets/7da4b5e7-e66d-4719-bbd4-10fd8085fc3d" />
+
+
 ## Architecture at a glance
 
 ~~~text
