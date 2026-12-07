@@ -1,0 +1,19 @@
+Tensor Cube includes the following sandbox runtime dependencies:
+
+@anthropic-ai/sandbox-runtime 0.0.83
+Copyright Anthropic PBC
+License: Apache-2.0
+
+@pondwader/socks5-server
+License: MIT
+
+commander
+License: MIT
+
+node-forge
+License: BSD-3-Clause OR GPL-2.0
+
+zod
+License: MIT
+
+The full license texts are included in the installed Node package tree.

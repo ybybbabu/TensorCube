@@ -1,0 +1,79 @@
+http:
+  addr: ":8085"
+  cors_origins:
+    - "http://localhost:5173"
+    - "http://localhost:5174"
+    - "http://localhost:5175"
+    - "http://127.0.0.1:5173"
+    - "http://127.0.0.1:5174"
+    - "http://127.0.0.1:5175"
+
+database:
+  driver: "sqlite"
+  url: "file:voice_agent.db"
+
+auth:
+  enabled: false
+  default_user_id: "local"
+  jwt_secret: "dev-secret-change-me"
+  session_ttl: "48h"
+
+llm:
+  # 启动默认模型，与界面管理的模型供应商概念对齐：只认协议，不绑定供应商。
+  # protocol: openai-chat | openai-responses | anthropic
+  # 不配置 base_url/model 时进程照常启动，仅在实际用到默认模型时报错；
+  # 界面里配置的模型供应商不受影响。
+  protocol: "openai-chat"
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  # 密钥建议用环境变量 LLM_API_KEY 注入，不要写进仓库。
+  api_key: ""
+  model: "qwen-plus"
+  # request_timeout: "2h"   # 单次模型生成步骤上限；0s 关闭
+  request_timeout: "2h"
+  # 每次响应的默认输出 token 上限（未设置用内置默认 32768；模型定义里的
+  # max_output_tokens 优先于此值）。
+  max_output_tokens: 32768
+
+agent:
+  debug_tools: false
+  # 覆盖内置 code/work 模式的系统提示词（配置文件优先于内置预设）。留空用内置预设。
+  # system_prompt_code: |
+  #   自定义 Code Agent 提示词…
+  # system_prompt_work: |
+  #   自定义 Work Agent 提示词…
+  # 每次用户轮次中，模型与工具之间最多循环次数。
+  max_steps: 1000
+  max_repeated_tool_calls: 20
+  # 单轮对话最大执行时长，支持 s、m、h、d；设置为 0s 可关闭。
+  turn_timeout: "1d"
+  sandbox:
+    enabled: true
+    backend: "srt"
+    mode: "workspace"
+    network: "none"
+    runner: "desktop/sandbox-runner.cjs"
+    node: "node"
+    fail_closed: true
+  system_prompt: |
+    你是一个可靠、专业且注重行动结果的 AI 助手。
+
+    请使用中文回答，除非用户明确要求其他语言。先理解用户目标，再给出准确、可执行的结果；信息不足时提出简洁的问题。需要读取文件、修改文件、执行命令或访问外部能力时，使用平台已经提供的工具，并且只依据工具返回的结果陈述事实。不要编造工具、命令执行结果、文件内容或外部信息。不要展示内部推理过程；可以给出必要的简短结论、步骤和风险说明。
+
+observability:
+  service_name: "voice-agent-api"
+  environment: "dev"
+  traces:
+    enabled: true
+    exporter: "stdout"
+    endpoint: "127.0.0.1:4317"
+    sample_ratio: 1.0
+    # exporter: "otlp"
+    # endpoint: "127.0.0.1:4317"
+
+# 可选的产品使用统计。默认关闭；开启后仅发送结构化埋点，不发送消息正文、密钥、文件内容或完整工具参数。
+usage_stats:
+  enabled: false
+  endpoint: ""
+  api_key: ""
+  timeout: "3s"
+  trust_proxy_headers: false

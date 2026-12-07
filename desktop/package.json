@@ -1,0 +1,115 @@
+{
+  "name": "agent-workbench-desktop",
+  "version": "0.1.3",
+  "private": true,
+  "description": "Cross-platform desktop shell for the agent workbench.",
+  "homepage": "https://gitee.com/floatyuan/agent-x",
+  "author": {
+    "name": "evan",
+    "email": "noreply@example.com"
+  },
+  "main": "main.cjs",
+  "scripts": {
+    "prepare:icons": "node scripts/prepare-icons.cjs",
+    "build:web": "npm run build --prefix ../web",
+    "sandbox:install-windows": "node sandbox-runner.cjs --install-windows",
+    "dev": "electron .",
+    "dev:renderer": "npm run dev --prefix ../web",
+    "package": "npm run prepare:icons && npm run build:cube && npm run build:web && electron-builder --config build.config.cjs --dir",
+    "dist": "npm run prepare:icons && npm run build:cube && npm run build:web && electron-builder --config build.config.cjs --publish never",
+    "test:acp": "node test/acp-stdio-smoke.mjs && node test/acp-http-smoke.mjs && node test/acp-websocket-smoke.mjs && node test/desktop-capability-server.mjs",
+    "build:cube": "node scripts/build-cube.cjs"
+  },
+  "dependencies": {
+    "@agentclientprotocol/codex-acp": "1.6.2",
+    "@agentclientprotocol/sdk": "^1.4.0",
+    "@anthropic-ai/sandbox-runtime": "0.0.83",
+    "ws": "^8.18.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "electron": "^37.2.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "branding.cjs",
+      "sandbox-runner.cjs",
+      "THIRD_PARTY_NOTICES.txt",
+      "acp-manager.cjs",
+      "desktop-capability-server.cjs",
+      "preload.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../web/dist",
+        "to": "web-dist",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "build",
+        "to": "agentd",
+        "filter": [
+          "cube",
+          "cube.exe",
+          "agentd*",
+          "api*"
+        ]
+      },
+      {
+        "from": "../config/config.yaml",
+        "to": "config/config.yaml"
+      },
+      {
+        "from": "build/icons/512x512.png",
+        "to": "app-icon.png"
+      },
+      {
+        "from": "build/icons/16x16.png",
+        "to": "tray-icon.png"
+      },
+      {
+        "from": "build/icon.icns",
+        "to": "app-icon.icns"
+      }
+    ],
+    "mac": {
+      "icon": "build/icon.icns",
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "zip"
+      ]
+    },
+    "linux": {
+      "icon": "build/icons",
+      "category": "Utility",
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    },
+    "deb": {
+      "depends": [
+        "bubblewrap",
+        "socat",
+        "ripgrep"
+      ]
+    }
+  },
+  "license": "Apache-2.0"
+}
